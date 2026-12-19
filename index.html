@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>1000 модов</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f2f0e6;color:#1d2b2a}
+header{padding:16px 20px;border-bottom:2px solid #1d2b2a;position:sticky;top:0;background:#f2f0e6}
+input{width:100%;padding:10px;font-size:16px;border:2px solid #1d2b2a;border-radius:8px;box-sizing:border-box}
+ul{list-style:none;margin:0;padding:12px 20px;max-width:800px}
+li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ccc;font-size:14px}
+button{padding:8px 12px;border:2px solid #1d2b2a;border-radius:8px;background:#3f7d58;color:#fff;font-weight:700;white-space:nowrap}
+</style></head><body><header><h1 style="margin:0 0 8px;font-size:22px">1000 модов для Бесконечного города</h1>
+<input id="q" placeholder="Поиск, например: призрачный"></header><ul id="l"></ul>
+<script>
+let M=[];const l=document.getElementById('l');
+fetch('mods.json').then(r=>r.json()).then(d=>{M=d;draw();});
+function save(m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m.code],{type:'text/javascript'}));a.download=m.id+'.js';document.body.appendChild(a);a.click();a.remove();}
+function draw(){const q=document.getElementById('q').value.toLowerCase();l.innerHTML='';
+M.filter(m=>m.name.toLowerCase().includes(q)).slice(0,300).forEach(m=>{const li=document.createElement('li');
+const s=document.createElement('span');s.textContent=m.name;const b=document.createElement('button');b.textContent='Скачать';b.onclick=()=>save(m);
+li.append(s,b);l.appendChild(li);});}
+document.getElementById('q').oninput=draw;
+</script></body></html>
